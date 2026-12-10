@@ -210,6 +210,12 @@ model User {
   role                     Role                 @default(USER)
   createdAt                DateTime             @default(now())
   isVerifiedBidder         Boolean              @default(false)
+
+  // Buyer payment methods
+  stripeCustomerId         String?              @unique
+  stripePaymentMethodId    String?
+  paymentMethodVerifiedAt  DateTime?
+
   avatarUrl                String?
   bio                      String?
   isMarketplaceSeller      Boolean              @default(false)
@@ -229,8 +235,8 @@ model User {
   marketplaceAuctions      MarketplaceAuction[]
   wonMarketplaceAuctions   MarketplaceAuction[] @relation("MarketplaceAuctionWinner")
   marketplaceBids          MarketplaceBid[]
-  receivedMessages         Message[]            @relation("ReceivedMessages")
-  sentMessages             Message[]            @relation("SentMessages")
+  receivedMessages         Message[]             @relation("ReceivedMessages")
+  sentMessages             Message[]             @relation("SentMessages")
   notificationLogs         NotificationLog[]
   pushSubscriptions        PushSubscription[]
   questions                Question[]
